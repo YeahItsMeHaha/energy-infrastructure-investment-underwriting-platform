@@ -1,0 +1,102 @@
+{
+  "XOM24": [
+    "ExxonMobil FY2024 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm",
+    "Consolidated statements (pp. 77–81), EPS (note 12), Pioneer accounting (note 21)."
+  ],
+  "XOM23": [
+    "ExxonMobil FY2023 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/34088/000003408824000018/xom-20231231.htm",
+    "FY2022 comparative balance sheet."
+  ],
+  "CVX24": [
+    "Chevron FY2024 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm",
+    "FY2024 financial statements and issued less treasury shares."
+  ],
+  "COP24": [
+    "ConocoPhillips FY2024 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
+    "FY2024 financial statements and year-end share count."
+  ],
+  "PRICE": [
+    "Houlihan Capital Q4 2024 Oil and Gas",
+    "https://www.houlihancapital.com/wp-content/uploads/2025/02/Q4-2024-Oil-and-Gas.pdf#page=2",
+    "Unadjusted 31 Dec 2024 closing prices, public market-data snapshot."
+  ],
+  "PXD23": [
+    "Pioneer FY2023 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1038357/000103835724000020/pxd-20231231.htm",
+    "FY2023 pretax income, earnings, DD&A, interest and shares."
+  ],
+  "DEAL": [
+    "ExxonMobil / Pioneer announcement",
+    "https://www.sec.gov/Archives/edgar/data/1038357/000119312523254223/d519730dex991.htm",
+    "Announced all-stock consideration, exchange ratio and enterprise value."
+  ],
+  "CLOSE": [
+    "ExxonMobil acquisition close",
+    "https://www.sec.gov/Archives/edgar/data/34088/000095010324006322/dp210867_ex9901.htm",
+    "May 3, 2024 close. See XOM24 note 21 for accounting values."
+  ],
+  "PROXY": [
+    "ExxonMobil / Pioneer S-4/A",
+    "https://www.sec.gov/Archives/edgar/data/34088/000119312523302209/d558467ds4a.htm",
+    "Merger structure and negotiated exchange ratio."
+  ],
+  "HESS": [
+    "Chevron / Hess announcement",
+    "https://www.sec.gov/Archives/edgar/data/93410/000009341023000088/cvx-20230930.htm",
+    "Transaction overview in note 17."
+  ],
+  "MARATHON": [
+    "ConocoPhillips / Marathon announcement",
+    "https://www.sec.gov/Archives/edgar/data/1163165/000110465924065814/tm2415645d1_ex99-1.htm",
+    "All-stock enterprise value and net debt."
+  ],
+  "ENDEAVOR": [
+    "Diamondback / Endeavor announcement",
+    "https://www.sec.gov/Archives/edgar/data/1539838/000114036124006883/ny20021341x2_ex99-2.htm",
+    "Announcement enterprise value and mixed consideration."
+  ],
+  "GEM": [
+    "Quinbrook Gemini portfolio",
+    "https://www.quinbrook.com/portfolio/gemini/",
+    "690 MWac, 380 MW / 1,416 MWh and 25-year NV Energy PPA."
+  ],
+  "COD": [
+    "Primergy Gemini commercial operations",
+    "https://www.primergypower.com/news/historic-gemini-solar-energy-storage-project-reaches-commercial-operations-in-nevada",
+    "Fully operational announcement, July 2024."
+  ],
+  "GEMFIN": [
+    "Primergy Gemini financing announcement",
+    "https://www.primergypower.com/news/quinbrook-and-primergy-close-us1-9-billion-debt-tax-equity-financing-for-monumental-gemini-solar",
+    "Approximately $1.9bn of facilities and tax equity, including $1.3bn of credit facilities."
+  ],
+  "WTI": [
+    "EIA WTI at Cushing via FRED",
+    "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "USD/bbl, daily observations."
+  ],
+  "HH": [
+    "EIA Henry Hub via FRED",
+    "https://fred.stlouisfed.org/series/DHHNGSP",
+    "USD/MMBtu, daily observations."
+  ],
+  "UST": [
+    "Federal Reserve 10-year constant maturity via FRED",
+    "https://fred.stlouisfed.org/series/DGS10",
+    "Percent, daily observations."
+  ],
+  "HES23": [
+    "Hess FY2023 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/4447/000162828024006845/hes-20231231.htm",
+    "Consolidated income statement and interest expense."
+  ],
+  "MRO23": [
+    "Marathon Oil FY2023 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/101778/000010177824000023/mro-20231231.htm",
+    "Income statement and note 23 on interest."
+  ]
+}
