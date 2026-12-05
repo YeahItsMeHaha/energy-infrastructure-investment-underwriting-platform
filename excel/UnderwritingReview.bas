@@ -12,11 +12,11 @@ Public Sub ExportCheckedOverview()
     Application.CalculateFull
     Select Case model.Worksheets("Overview").Range("A1").Value2
         Case "EXXONMOBIL  /  EQUITY RESEARCH"
-            Set auditRange = audit.Range("B5:I9")
+            Set auditRange = Union(audit.Range("B5:K9"), audit.Range("B12:B16"))
         Case "EXXONMOBIL  /  PIONEER NATURAL RESOURCES"
             Set auditRange = audit.Range("B5:B9")
         Case "GEMINI  /  SOLAR + STORAGE CREDIT"
-            Set auditRange = audit.Range("B5:B10")
+            Set auditRange = audit.Range("B5:B19")
         Case Else
             Err.Raise vbObjectError + 501, , "Unrecognized underwriting workbook."
     End Select

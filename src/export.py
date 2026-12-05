@@ -15,7 +15,7 @@ from .workbooks import ROOT
 NUM = '#,##0;(#,##0);"-"'
 NUMBER_FORMATS = {
     "num": NUM, "total": NUM, "int": "0", "price": '#,##0.00;(#,##0.00);"-"',
-    "pct": '0.0%;(0.0%);"-"', "multiple": '0.00"x"', "ratio": "0.0000",
+    "pct": '0.0%;(0.0%);"-"', "multiple": '0.00"x"', "ratio": "0.0000", "date": "yyyy-mm-dd",
 }
 MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 
@@ -75,8 +75,8 @@ def write_xlsxwriter(spec, file):
             if name == "Terms":
                 ws.data_validation("B27",{"validate":"decimal","criteria":"between","minimum":0,"maximum":1})
             if name == "DCF":
-                ws.conditional_format("B37:F41",{"type":"3_color_scale","min_color":"#F6C7BF","mid_color":"#FFFFFF","max_color":"#9BDBC6"})
-            if name == "Sensitivity":
+                ws.conditional_format("B38:F42",{"type":"3_color_scale","min_color":"#F6C7BF","mid_color":"#FFFFFF","max_color":"#9BDBC6"})
+            if name in ("Sensitivity","Commodity"):
                 ws.conditional_format("B5:"+("G9" if "G4" in cells else "F9"),{"type":"3_color_scale","min_color":"#F6C7BF","mid_color":"#FFFFFF","max_color":"#9BDBC6"})
             if name == "Checks":
                 ws.conditional_format("B5:I10",{"type":"cell","criteria":"not between","minimum":-1e-6,"maximum":1e-6,

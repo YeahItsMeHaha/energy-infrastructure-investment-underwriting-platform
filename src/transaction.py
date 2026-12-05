@@ -10,7 +10,7 @@ def deal_book():
     su = b.tab("Sources Uses", "Equity consideration and funding", "Legacy target debt is assumed and remains in the FY2023 standalone earnings base", ["Transaction bridge", "USDm", "Basis"])
     m = b.tab("Accretion", "Illustrative full-year EPS impact", "Years 1–3 are full pro forma periods • Closing share count is a separate disclosed reference", ["Bridge", "Year 1", "Year 2", "Year 3"])
     s = b.tab("Sensitivity", "Run-rate synergy and cash consideration", "Excel calculates Year 1 recurring EPS accretion for each combination", ["Cash % / synergy (USDm)", 0, 750, 1500, 2000, 3000, 4000])
-    prec = b.tab("Precedents", "U.S. upstream M&A precedents", "Announced deal values • FY2023 EBITDA proxy applied retrospectively across the set", ["Target", "Acquirer", "Announced", "Funding", "Equity value", "EV", "FY23 pretax", "Interest", "DD&A", "FY23 EBITDA", "EV / EBITDA", "Announcement"])
+    prec = b.tab("Precedents", "U.S. upstream M&A precedents", "Announced deal values • Most recent annual target filing available at announcement", ["Target", "Acquirer", "Announced", "Funding", "Equity value", "EV", "Pretax", "Interest", "DD&A", "Target EBITDA", "EV / EBITDA", "Announcement", "EV scope", "Target FY end", "Target filing", "Financial source"])
     lbo = b.tab("LBO", "Illustrative sponsor buyout of Pioneer", "Five-year sponsor counterfactual • Actual strategic consideration was all stock", ["Sponsor model", "At close", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5"])
     check = b.tab("Checks", "Transaction checks", "Differences near zero, and offer/share crosscheck uses rounded announced terms", ["Check", "Value"])
     keys = [
@@ -74,15 +74,20 @@ def deal_book():
         for i in range(1,7):
             c=col(i)
             b.put(s,f"{c}{r}",f"=(Accretion!$B$5+Accretion!$B$8+({c}$4*Terms!$B$37+Accretion!$B$10-Terms!$B$5*$A{r}*(Terms!$B$26*Terms!$B$24+(1-Terms!$B$26)*Terms!$B$25))*(1-Terms!$B$23))/(Terms!$B$13+Terms!$B$5*(1-$A{r})/Terms!$B$36)/Accretion!$B$7-1","pct")
-    stats=[("=Terms!B15","=Terms!B16","=Terms!B17"),(2471,478,2046),(None,None,None),(1911,343,2211)]
-    for r,(record,denom) in enumerate(zip(rows("precedents.csv"),stats),5):
-        for i,x in enumerate([record["target"],record["buyer"],record["date"],record["deal_mix"],float(record["equity_usdm"]) if record["equity_usdm"] else None,float(record["ev_usdm"]),*denom,None,None,record["source"]]):
-            if x is not None: b.put(prec,f"{col(i)}{r}",x,"fact" if isinstance(x,(int,float)) else "text")
-        if denom[0] is not None:
+    for r,record in enumerate(rows("precedents.csv"),5):
+        fields=("target","buyer","date","deal_mix","equity_usdm","ev_usdm","pretax","interest","da",None,None,
+                "source","ev_scope","fiscal_end","financial_filed","financial_source")
+        for i,key in enumerate(fields):
+            if key and record[key]:
+                x=float(record[key]) if key in ("equity_usdm","ev_usdm","pretax","interest","da") else record[key]
+                b.put(prec,f"{col(i)}{r}",x,"num_fact" if isinstance(x,float) else "text")
+        if record["pretax"]:
             b.put(prec,f"J{r}",f"=SUM(G{r}:I{r})","num")
             b.put(prec,f"K{r}",f"=F{r}/J{r}","multiple")
-    b.line(prec,11,"Other-deal median EV / EBITDA","=MEDIAN(K6:K8)","multiple","Hess and Marathon. Endeavor denominator unavailable.")
-    b.line(prec,12,"Pioneer implied EV at peer median","=B11*J5","num","Comparability varies by basin, mix and ownership.")
+    b.line(prec,15,"Other-deal median EV / EBITDA","=MEDIAN(K6:K12)","multiple","Four other public-target transactions with eligible denominator.")
+    b.line(prec,16,"Pioneer implied EV at peer median","=B15*J5","num","Applies latest publicly filed FY EBITDA as of announcement.")
+    b.line(prec,17,"Other-deal sample count","=COUNT(K6:K12)","int")
+    b.line(prec,18,"Announced transaction count","=COUNTA(A5:A12)","int")
     for r,label,val,kind in [
         (5,"Entry enterprise value","=Terms!B6","num"),(6,"Initial debt / FY2023 EBITDA",3.0,"multiple_input"),
         (7,"Funding fees",700,"num_input"),(8,"Interest rate",0.08,"pct_input"),(9,"Annual EBITDA growth",0.025,"pct_input"),
@@ -120,5 +125,5 @@ def deal_book():
         (12,"Announcement EV / FY23 EBITDA","='Sources Uses'!B18","multiple","Retrospective denominator."),
         (13,"Sponsor counterfactual IRR","=LBO!B34","pct","Five-year, standalone financing case.")
     ]: b.line(panel,r,label,v,style,n)
-    b.source_tab(["DEAL","CLOSE","XOM24","XOM23","PXD23","PROXY","HESS","MARATHON","ENDEAVOR","HES23","MRO23"])
+    b.source_tab(["DEAL","CLOSE","XOM24","XOM23","PXD23","PROXY","HESS","MARATHON","ENDEAVOR","MRO23","CALLON","PDCE","ENCINO","COTERRA","PXD22","HES22","CPE22","PDC22"])
     return b

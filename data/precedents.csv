@@ -1,5 +1,9 @@
-date,buyer,target,deal_mix,equity_usdm,ev_usdm,source
-2023-10-11,ExxonMobil,Pioneer,Stock,59500,64500,DEAL
-2023-10-23,Chevron,Hess,Stock,53000,60000,HESS
-2024-02-12,Diamondback,Endeavor,Cash and stock,,26000,ENDEAVOR
-2024-05-29,ConocoPhillips,Marathon Oil,Stock,17100,22500,MARATHON
+date,buyer,target,deal_mix,equity_usdm,ev_usdm,ev_scope,fiscal_end,financial_filed,pretax,interest,da,source,financial_source
+2023-10-11,ExxonMobil,Pioneer Natural Resources,Stock,59500,64500,Target EV,2022-12-31,2023-02-23,9951,128,2530,DEAL,PXD22
+2023-10-23,Chevron,Hess,Stock,53000,60000,Target EV,2022-12-31,2023-02-24,3546,493,1703,HESS,HES22
+2024-02-12,Diamondback,Endeavor,Cash and stock,,26000,Target EV,,,,,,ENDEAVOR,
+2024-05-29,ConocoPhillips,Marathon Oil,Stock,17100,22500,Target EV,2023-12-31,2024-02-22,1911,343,2211,MARATHON,MRO23
+2024-01-04,APA,Callon Petroleum,Stock,,4500,Target EV,2022-12-31,2023-02-23,1221.609,79.667,466.517,CALLON,CPE22
+2023-05-22,Chevron,PDC Energy,Stock,6300,7600,Target EV,2022-12-31,2023-02-22,2232.321,64.734,749.657,PDCE,PDC22
+2025-05-30,EOG Resources,Encino Acquisition Partners,Cash / debt,,5600,Target EV,,,,,,ENCINO,
+2026-02-02,Devon,Coterra Energy,Stock,,58000,Combined EV,,,,,,COTERRA,

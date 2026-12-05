@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .workbooks import INPUTS, ROOT, SOURCES
+from .equity import EQ
 
 
 def pct(v):
@@ -18,37 +19,36 @@ def documents(m):
     eq=m["equity"]
     pf=m["project"]
     e,p=eq[1],pf[1]
-    close=INPUTS["equity"]["close"]
+    close=EQ["close"]
     eq_rows=[[case,f'${point["value"]:.2f}',f'{point["value"]/close-1:+.1%}'] for case,point in zip(["Downside","Base","Upside"],eq)]
     pf_rows=[[case,f'{point["dscr"]:.2f}x',f'{point["llcr"]:.2f}x',pct(point["irr"]),
               str(point["breach_years"])] for case,point in zip(["Downside","Base","Upside"],pf)]
     return [
         {
             "slug":"Equity_Research_ExxonMobil","series":"PUBLIC EQUITY RESEARCH","title":"ExxonMobil",
-            "subtitle":"FY2024 valuation case | NYSE: XOM",
+            "subtitle":"December 4, 2026 valuation | NYSE: XOM",
             "pages":[
                 [
-                    ("callout",f"Historical stance: Watchlist at ${close:.2f}. The base DCF is ${e['value']:.2f} per share, {e['value']/close-1:+.1%} to the December 2024 close. The trading comparisons imply ${m['peer_ev_value']:.2f}–${m['peer_pe_value']:.2f}. The range supports patience at the reference price."),
-                    ("heading","Operating earnings weakened despite higher FY2024 sales"),
-                    ("para","Operating sales rose to $339.2bn from $334.7bn in FY2023, while common net income fell to $33.7bn from $36.0bn. The EBIT proxy declined from $53.6bn to $49.9bn as cash costs rose. FY2024 operating cash flow was $55.0bn, and $27.4bn remained after cash PP&E additions and investments/advances. Dividends and repurchases together used $36.3bn. [1]"),
-                    ("table",["USD billions except margins","2022A","2023A","2024A"],[
-                        ["Operating sales","398.7","334.7","339.2"],["Common net income","55.7","36.0","33.7"],
-                        ["Cash from operations","76.8","55.4","55.0"],["Cash after modeled reinvestment","55.3","30.5","27.4"],
-                        ["EBIT proxy / operating sales","19.7%","16.0%","14.7%"]]),
-                    ("heading","Investment thesis and catalysts"),
-                    ("para","Permian and Guyana volume growth can support the earnings base through a weaker commodity cycle. In FY2024, the two regions contributed most of the company's production growth. Verify the thesis through realized production, unit costs, capex intensity and operating cash flow. Track Pioneer integration milestones and Guyana project ramp-up as catalysts. [1]"),
-                    ("heading","What could change the call"),
-                    ("para","A sustained EBIT margin well below the 15%–16% base path would compress free cash flow and reduce repurchase capacity. Refining margins, oil and gas realizations, drilling productivity and project timing matter more than modest sales growth on its own. The model links repurchases to available cash after debt repayments and dividends.")
+                    ("callout",f"Valuation stance: Watchlist at ${close:.2f}. Base DCF implies ${e['value']:.2f} per share ({e['value']/close-1:+.1%} versus the reference close). Pooled trading comparables imply ${m['peer_ev_value']:.2f}–${m['peer_pe_value']:.2f} per share. [1–3]"),
+                    ("heading","Latest results and through-cycle earnings"),
+                    ("para","ExxonMobil's November 2 filing covers the nine months ended September 30, 2026. Nine-month common income rose to $34.1bn from $22.3bn. Both crude and gas realizations and wider refining margins helped the third quarter, while Middle East volume disruption weighed on production. The model normalizes refining profitability from recent levels. [1]"),
+                    ("table",["USD billions","FY2024","FY2025","LTM Sep 2026"],[
+                        ["Operating sales","339.2","323.9",f"{e['sales']/1000:.1f}"],["Common net income","33.7","28.8",f"{e['income']/1000:.1f}"],
+                        ["Cash from operations","55.0","52.0",f"{e['cfo']/1000:.1f}"],["Cash after modeled reinvestment","27.4","19.5",f"{(e['cfo']-e['reinvest'])/1000:.1f}"]]),
+                    ("heading","Segment performance and catalysts"),
+                    ("para","The forecast builds external sales and EBIT separately for Upstream, Energy Products, Chemical Products and Specialty Products. A corporate residual bridges the segment data to the consolidated statements. Track liquids and gas realizations, Guyana and Permian volumes, refinery utilization, and cash reinvestment. [1–2]"),
+                    ("heading","Commodity sensitivity"),
+                    ("para","A parallel $10/bbl WTI shock raises modeled annual upstream EBIT by roughly $4.6bn before tax. A parallel $0.50/MMBtu Henry Hub shock adds roughly $0.4bn. The benchmark paths and pass-through fractions are assumptions. The model holds volumes, working capital and downstream costs constant in this sensitivity.")
                 ],
                 [
-                    ("heading","Valuation and scenario range"),
-                    ("table",["Scenario","DCF per share","vs. $107.57 close"],eq_rows),
-                    ("para",f"The {pct(e['wacc'])} WACC uses the 4.58% 10-year Treasury observation, 0.90 levered beta assumption, a 5.0% risk premium assumption and market equity weighting. The model applies 2.25% perpetuity growth and normalizes terminal reinvestment at 20% of NOPAT. Terminal value accounts for {pct(e['terminal_weight'])} of base-case enterprise value. [1, 2, 5]"),
-                    ("para",f"Chevron and ConocoPhillips provide a small cross-section. Median EV/EBITDA implies ${m['peer_ev_value']:.2f} and median P/E implies ${m['peer_pe_value']:.2f}. ConocoPhillips has a higher upstream concentration, and FY2024 trailing results contain different amounts of acquisition-period earnings. Treat the result as a cross-check and avoid averaging the methods mechanically. [2–4]"),
-                    ("heading","Model conventions and monitoring"),
-                    ("para","Excel links operating drivers to working capital, PP&E, debt, dividends and buybacks. Historical cash includes restricted cash. The DCF uses unrestricted cash in the equity bridge and book NCI as a fair-value proxy. Affiliate earnings are retained in the operating proxy. The historical reference price and fiscal statements have different publication dates, so this is a retrospective fiscal-year valuation with no point-in-time trading claim."),
+                    ("heading","Valuation range at December 4, 2026 close"),
+                    ("table",["Scenario","DCF per share",f"vs. ${close:.2f} close"],eq_rows),
+                    ("para",f"The {pct(e['wacc'])} WACC uses the {e['rf']:.2%} December 3 Treasury observation. Terminal value accounts for {pct(e['terminal_weight'])} of enterprise value. The model includes a 27-day year-end stub based on FY2027 cash-flow assumptions. September debt, cash and book NCI serve as balance-sheet proxies through the valuation date. [1, 4]"),
+                    ("para","The pooled median uses Chevron, ConocoPhillips, Occidental, EOG and Diamondback. Marathon Petroleum is shown as a downstream reference. The common-date equity pricing uses reported unadjusted closes and publicly disclosed shares. Differences in business mix and special items, including Occidental's divestiture effects, can distort ratios. [3, 5–7]"),
+                    ("heading","As-of and data basis"),
+                    ("para","The Q3 filing precedes the price reference. LTM flows use FY2025 less nine months of 2025 plus nine months of 2026. The 2024 workbook in the initial GitHub release is a retrospective case because its FY2024 filings came after the 2024 quote. The forward years in this release are analytical scenarios."),
                     ("heading","Sources"),
-                    ("sources",["XOM24","PRICE","CVX24","COP24","UST","XOM23"])
+                    ("sources",["XOMQ","XOM25","PRICE26","RATE26","CVXQ","COPQ","OXYQ"])
                 ]
             ]
         },
@@ -75,8 +75,9 @@ def documents(m):
                     ("para",f"The downside combines weaker generation and availability with higher curtailment, costs and Year 12 augmentation. Year 12 breaches 1.00x. The reserve covers the modeled service deficit and the waterfall locks distributions for {pf[0]['lock_years']} year. The base sponsor NPV at 10.0% is {usd(p['npv'])}."),
                     ("heading","Credit conditions for reconsideration"),
                     ("para","Obtain executed tariff, availability and curtailment clauses, plus dispatch and warranty documentation. Underwrite an independent energy assessment and require a funded augmentation plan. Reprice senior debt or reduce leverage until downside coverage and reserve replenishment meet the lender's policy. Re-run sponsor economics with validated tax-credit eligibility, transfer proceeds and timing."),
-                    ("heading","Cash flow and documentation scope"),
-                    ("para","Annual CFADS deducts operating expense, unlevered cash taxes, maintenance and augmentation capex. The model nets charging and round-trip losses from delivered solar and caps annual throughput using storage energy and availability. It assumes no merchant tail, hourly arbitrage, interest tax shield, tax-credit clawback, or separate tax-equity allocation. DSCR measures cash generation before reserve draws. LLCR discounts only loan-life CFADS."),
+                    ("heading","Staged funding and partnership flip"),
+                    ("para",f"The alternative structure draws debt across eight synthetic quarters and capitalizes {usd(m['structure']['idc'])} of construction interest. A {usd(m['structure']['tax_equity'])} COD tax-equity contribution may reimburse sponsor capital. Modeled sponsor and tax-equity XIRRs are {pct(m['structure']['sponsor_irr'])} and {pct(m['structure']['tax_equity_irr'])}. The investor moves to its post-flip share in operating year {m['flip_year']}."),
+                    ("para","The alternative calculates accelerated depreciation, modeled investment tax credit and basis reduction, interest deductions, loss carryforwards and investor-specific taxes. The credit model uses simulated economics, a synthetic calendar and conservative senior sizing. Qualification, recapture, basis and legal allocation rules require transaction-specific diligence."),
                     ("heading","Sources"),
                     ("sources",["GEM","COD","GEMFIN"])
                 ]
@@ -228,7 +229,7 @@ The model uses FY2023 stand-alone earnings with a hypothetical full-year close. 
 
 ## Multiples and financing
 
-Pioneer's announced EV equals **{m["precedent_pioneer"]:.2f}x** retrospective FY2023 EBITDA proxy versus a **{m["precedent_median"]:.2f}x** median for Hess and Marathon Oil using the same fiscal denominator. The Endeavor transaction contributes headline value only because a comparable public denominator was unavailable. Platform size, basin mix, corporate scope and production mix limit the sample's use as a price benchmark.
+Pioneer's announced EV equals **{m["precedent_pioneer"]:.2f}x** FY2022 EBITDA using the most recent publicly filed annual figures at announcement. The **{m["precedent_median"]:.2f}x** median covers Hess, Marathon Oil, Callon and PDC. The screen shows eight announcements. Endeavor and Encino lack a comparable public earnings denominator. Devon / Coterra contributes combined headline enterprise value. Platform size, basin mix and commodity cycles limit the comparison.
 
 The optional five-year sponsor buyout counterfactual generates **{pct(m["lbo_irr"])} IRR** and **{m["lbo_multiple"]:.2f}x MOIC** with 3.0x initial debt, an 8% rate, excess cash sweep and 6.5x exit multiple. It illustrates capital structure and exit sensitivity for a separate acquisition structure. The historical transaction did not use this structure.
 

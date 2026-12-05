@@ -1,0 +1,19 @@
+{
+  "construction_weights":[0.05,0.08,0.12,0.15,0.18,0.17,0.15,0.10],
+  "construction_rate":0.07,
+  "macrs":[0.20,0.32,0.192,0.1152,0.1152,0.0576],
+  "eligible_cost_share":0.82,
+  "itc_rate":0.30,
+  "itc_basis_reduction":0.50,
+  "tax_equity_funding":340,
+  "tax_equity_cash_preflip":0.20,
+  "tax_equity_tax_preflip":0.99,
+  "tax_equity_cash_postflip":0.05,
+  "tax_equity_tax_postflip":0.05,
+  "tax_equity_target":0.095,
+  "minimum_flip_year":6,
+  "loss_use_current":0.70,
+  "nol_offset_cap":0.80,
+  "tax_equity_tax_rate":0.25,
+  "sponsor_tax_rate":0.25
+}

@@ -183,5 +183,7 @@ def project_book():
         (14,"Years with sponsor support","=Waterfall!B48","int","Cash deficit after modeled reserve use."),
         (15,"Year 1 available cash to lenders","=Operations!C22","price","Operating cash after unlevered taxes and sustaining capex.")
     ]: b.line(front,r,label,v,style,note)
+    from .project_structure import add_structure
+    add_structure(b,front,ck)
     b.source_tab(["GEM","COD","GEMFIN"])
     return b

@@ -34,9 +34,11 @@ The downside combines weaker generation and availability with higher curtailment
 
 Obtain executed tariff, availability and curtailment clauses, plus dispatch and warranty documentation. Underwrite an independent energy assessment and require a funded augmentation plan. Reprice senior debt or reduce leverage until downside coverage and reserve replenishment meet the lender's policy. Re-run sponsor economics with validated tax-credit eligibility, transfer proceeds and timing.
 
-## Cash flow and documentation scope
+## Staged funding and partnership flip
 
-Annual CFADS deducts operating expense, unlevered cash taxes, maintenance and augmentation capex. The model nets charging and round-trip losses from delivered solar and caps annual throughput using storage energy and availability. It assumes no merchant tail, hourly arbitrage, interest tax shield, tax-credit clawback, or separate tax-equity allocation. DSCR measures cash generation before reserve draws. LLCR discounts only loan-life CFADS.
+The alternative structure draws debt across eight synthetic quarters and capitalizes $37m of construction interest. A $340m COD tax-equity contribution may reimburse sponsor capital. Modeled sponsor and tax-equity XIRRs are 6.6% and 23.1%. The investor moves to its post-flip share in operating year 7.
+
+The alternative calculates accelerated depreciation, modeled investment tax credit and basis reduction, interest deductions, loss carryforwards and investor-specific taxes. The credit model uses simulated economics, a synthetic calendar and conservative senior sizing. Qualification, recapture, basis and legal allocation rules require transaction-specific diligence.
 
 ## Sources
 

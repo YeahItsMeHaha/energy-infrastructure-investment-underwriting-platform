@@ -98,5 +98,125 @@
     "Marathon Oil FY2023 Form 10-K",
     "https://www.sec.gov/Archives/edgar/data/101778/000010177824000023/mro-20231231.htm",
     "Income statement and note 23 on interest."
+  ],
+  "XOM25": [
+    "ExxonMobil FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+    "Filed 2026-02-18. FY2025 financial statements and Note 3 segment disclosure."
+  ],
+  "XOMQ": [
+    "ExxonMobil Holdings Q3 2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+    "Filed 2026-11-02 under successor registrant CIK 2115436. Consolidated, Note 2 EPS and Note 3 segment information."
+  ],
+  "PRICE26": [
+    "Historical unadjusted closes",
+    "https://finance.yahoo.com/quote/XOM/history/",
+    "2026-12-04 U.S. regular close. Each peer uses its corresponding ticker history; close excludes dividend adjustment."
+  ],
+  "RATE26": [
+    "FRED DGS10",
+    "https://fred.stlouisfed.org/series/DGS10",
+    "2026-12-03 observation as available by the 2026-12-04 equity reference close."
+  ],
+  "CALLON": [
+    "APA / Callon announcement",
+    "https://www.sec.gov/Archives/edgar/data/928022/000092802224000007/ex991-jointpressreleasedat.htm",
+    "Announced 2024-01-04. $4.5bn EV."
+  ],
+  "PDCE": [
+    "Chevron / PDC announcement",
+    "https://www.sec.gov/Archives/edgar/data/77877/000095014223001492/eh230361399_ex9901.htm",
+    "Announced 2023-05-22. $7.6bn EV and $6.3bn equity."
+  ],
+  "CVXQ": [
+    "CVX 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/cvx-20260930.htm",
+    "Filed 2026-11-05. Q3 balance and comparative nine-month flows."
+  ],
+  "CVXK": [
+    "CVX FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "COPQ": [
+    "COP 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm",
+    "Filed 2026-11-05. Q3 balance and comparative nine-month flows."
+  ],
+  "COPK": [
+    "COP FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "OXYQ": [
+    "OXY 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/797468/000162828026072198/oxy-20260930.htm",
+    "Filed 2026-11-09. Q3 balance and comparative nine-month flows."
+  ],
+  "OXYK": [
+    "OXY FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "EOGQ": [
+    "EOG 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm",
+    "Filed 2026-11-05. Q3 balance and comparative nine-month flows."
+  ],
+  "EOGK": [
+    "EOG FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "FANGQ": [
+    "FANG 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/1539838/000153983826000183/fang-20260930.htm",
+    "Filed 2026-11-04. Q3 balance and comparative nine-month flows."
+  ],
+  "FANGK": [
+    "FANG FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1539838/000153983826000010/fang-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "MPCQ": [
+    "MPC 3Q2026 Form 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000071/mpc-20260930.htm",
+    "Filed 2026-11-03. Q3 balance and comparative nine-month flows."
+  ],
+  "MPCK": [
+    "MPC FY2025 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+    "FY2025 financial statements."
+  ],
+  "ENCINO": [
+    "EOG / Encino announcement",
+    "https://www.sec.gov/Archives/edgar/data/821189/000119312525131514/d904377dex991.htm",
+    "Public $5.6bn EV incl. debt."
+  ],
+  "COTERRA": [
+    "Devon / Coterra announcement",
+    "https://www.sec.gov/Archives/edgar/data/1090012/000110465926008982/tm264761d2_ex99-1.htm",
+    "$58bn combined EV. Excluded from stand-alone multiples."
+  ],
+  "PXD22": [
+    "Pioneer FY2022 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/1038357/000103835723000039/pxd-20221231.htm",
+    "Published before announcement. Consolidated pretax, DD&A and interest."
+  ],
+  "HES22": [
+    "Hess FY2022 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/4447/000162828023005059/hes-20221231.htm",
+    "Published before announcement. FY2022 consolidated EBITDA inputs."
+  ],
+  "CPE22": [
+    "Callon FY2022 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/928022/000092802223000017/cpe-20221231.htm",
+    "FY2022 as originally filed, before deal announcement."
+  ],
+  "PDC22": [
+    "PDC FY2022 Form 10-K",
+    "https://www.sec.gov/Archives/edgar/data/77877/000007787723000012/pdce-20221231.htm",
+    "FY2022 consolidated pretax, DD&A and interest."
   ]
 }

@@ -1,54 +1,55 @@
 # ExxonMobil
-FY2024 valuation case | NYSE: XOM
+December 4, 2026 valuation | NYSE: XOM
 
-> Historical stance: Watchlist at $107.57. The base DCF is $115.48 per share, +7.4% to the December 2024 close. The trading comparisons imply $95.96–$109.07. The range supports patience at the reference price.
+> Valuation stance: Watchlist at $162.30. Base DCF implies $87.39 per share (-46.2% versus the reference close). Pooled trading comparables imply $117.49–$140.35 per share. [1–3]
 
-## Operating earnings weakened despite higher FY2024 sales
+## Latest results and through-cycle earnings
 
-Operating sales rose to $339.2bn from $334.7bn in FY2023, while common net income fell to $33.7bn from $36.0bn. The EBIT proxy declined from $53.6bn to $49.9bn as cash costs rose. FY2024 operating cash flow was $55.0bn, and $27.4bn remained after cash PP&E additions and investments/advances. Dividends and repurchases together used $36.3bn. [1]
+ExxonMobil's November 2 filing covers the nine months ended September 30, 2026. Nine-month common income rose to $34.1bn from $22.3bn. Both crude and gas realizations and wider refining margins helped the third quarter, while Middle East volume disruption weighed on production. The model normalizes refining profitability from recent levels. [1]
 
-| USD billions except margins | 2022A | 2023A | 2024A |
+| USD billions | FY2024 | FY2025 | LTM Sep 2026 |
 | --- | --- | --- | --- |
-| Operating sales | 398.7 | 334.7 | 339.2 |
-| Common net income | 55.7 | 36.0 | 33.7 |
-| Cash from operations | 76.8 | 55.4 | 55.0 |
-| Cash after modeled reinvestment | 55.3 | 30.5 | 27.4 |
-| EBIT proxy / operating sales | 19.7% | 16.0% | 14.7% |
+| Operating sales | 339.2 | 323.9 | 388.2 |
+| Common net income | 33.7 | 28.8 | 40.6 |
+| Cash from operations | 55.0 | 52.0 | 70.6 |
+| Cash after modeled reinvestment | 27.4 | 19.5 | 38.2 |
 
-## Investment thesis and catalysts
+## Segment performance and catalysts
 
-Permian and Guyana volume growth can support the earnings base through a weaker commodity cycle. In FY2024, the two regions contributed most of the company's production growth. Verify the thesis through realized production, unit costs, capex intensity and operating cash flow. Track Pioneer integration milestones and Guyana project ramp-up as catalysts. [1]
+The forecast builds external sales and EBIT separately for Upstream, Energy Products, Chemical Products and Specialty Products. A corporate residual bridges the segment data to the consolidated statements. Track liquids and gas realizations, Guyana and Permian volumes, refinery utilization, and cash reinvestment. [1–2]
 
-## What could change the call
+## Commodity sensitivity
 
-A sustained EBIT margin well below the 15%–16% base path would compress free cash flow and reduce repurchase capacity. Refining margins, oil and gas realizations, drilling productivity and project timing matter more than modest sales growth on its own. The model links repurchases to available cash after debt repayments and dividends.
+A parallel $10/bbl WTI shock raises modeled annual upstream EBIT by roughly $4.6bn before tax. A parallel $0.50/MMBtu Henry Hub shock adds roughly $0.4bn. The benchmark paths and pass-through fractions are assumptions. The model holds volumes, working capital and downstream costs constant in this sensitivity.
 
-## Valuation and scenario range
+## Valuation range at December 4, 2026 close
 
-| Scenario | DCF per share | vs. $107.57 close |
+| Scenario | DCF per share | vs. $162.30 close |
 | --- | --- | --- |
-| Downside | $78.47 | -27.1% |
-| Base | $115.48 | +7.4% |
-| Upside | $138.94 | +29.2% |
+| Downside | $71.84 | -55.7% |
+| Base | $87.39 | -46.2% |
+| Upside | $105.58 | -34.9% |
 
-The 8.6% WACC uses the 4.58% 10-year Treasury observation, 0.90 levered beta assumption, a 5.0% risk premium assumption and market equity weighting. The model applies 2.25% perpetuity growth and normalizes terminal reinvestment at 20% of NOPAT. Terminal value accounts for 73.5% of base-case enterprise value. [1, 2, 5]
+The 9.3% WACC uses the 5.08% December 3 Treasury observation. Terminal value accounts for 73.9% of enterprise value. The model includes a 27-day year-end stub based on FY2027 cash-flow assumptions. September debt, cash and book NCI serve as balance-sheet proxies through the valuation date. [1, 4]
 
-Chevron and ConocoPhillips provide a small cross-section. Median EV/EBITDA implies $95.96 and median P/E implies $109.07. ConocoPhillips has a higher upstream concentration, and FY2024 trailing results contain different amounts of acquisition-period earnings. Treat the result as a cross-check and avoid averaging the methods mechanically. [2–4]
+The pooled median uses Chevron, ConocoPhillips, Occidental, EOG and Diamondback. Marathon Petroleum is shown as a downstream reference. The common-date equity pricing uses reported unadjusted closes and publicly disclosed shares. Differences in business mix and special items, including Occidental's divestiture effects, can distort ratios. [3, 5–7]
 
-## Model conventions and monitoring
+## As-of and data basis
 
-Excel links operating drivers to working capital, PP&E, debt, dividends and buybacks. Historical cash includes restricted cash. The DCF uses unrestricted cash in the equity bridge and book NCI as a fair-value proxy. Affiliate earnings are retained in the operating proxy. The historical reference price and fiscal statements have different publication dates, so this is a retrospective fiscal-year valuation with no point-in-time trading claim.
+The Q3 filing precedes the price reference. LTM flows use FY2025 less nine months of 2025 plus nine months of 2026. The 2024 workbook in the initial GitHub release is a retrospective case because its FY2024 filings came after the 2024 quote. The forward years in this release are analytical scenarios.
 
 ## Sources
 
-1. Consolidated statements (pp. 77–81), EPS (note 12), Pioneer accounting (note 21). [ExxonMobil FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm).
+1. Filed 2026-11-02 under successor registrant CIK 2115436. Consolidated, Note 2 EPS and Note 3 segment information. [ExxonMobil Holdings Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm).
 
-2. Unadjusted 31 Dec 2024 closing prices, public market-data snapshot. [Houlihan Capital Q4 2024 Oil and Gas](https://www.houlihancapital.com/wp-content/uploads/2025/02/Q4-2024-Oil-and-Gas.pdf#page=2).
+2. Filed 2026-02-18. FY2025 financial statements and Note 3 segment disclosure. [ExxonMobil FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm).
 
-3. FY2024 financial statements and issued less treasury shares. [Chevron FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm).
+3. 2026-12-04 U.S. regular close. Each peer uses its corresponding ticker history; close excludes dividend adjustment. [Historical unadjusted closes](https://finance.yahoo.com/quote/XOM/history/).
 
-4. FY2024 financial statements and year-end share count. [ConocoPhillips FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm).
+4. 2026-12-03 observation as available by the 2026-12-04 equity reference close. [FRED DGS10](https://fred.stlouisfed.org/series/DGS10).
 
-5. Percent, daily observations. [Federal Reserve 10-year constant maturity via FRED](https://fred.stlouisfed.org/series/DGS10).
+5. Filed 2026-11-05. Q3 balance and comparative nine-month flows. [CVX 3Q2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/cvx-20260930.htm).
 
-6. FY2022 comparative balance sheet. [ExxonMobil FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/34088/000003408824000018/xom-20231231.htm).
+6. Filed 2026-11-05. Q3 balance and comparative nine-month flows. [COP 3Q2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm).
+
+7. Filed 2026-11-09. Q3 balance and comparative nine-month flows. [OXY 3Q2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/797468/000162828026072198/oxy-20260930.htm).

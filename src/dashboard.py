@@ -64,7 +64,7 @@ def build(output,db,offline):
         coeff.append(f"<tr><th>{label}</th><td>{result.params[key]:+.3f}</td><td>{lo:+.3f} to {hi:+.3f}</td></tr>")
     links=" · ".join(f'<a href="{SOURCES[k][1]}">{escape(SOURCES[k][0])}</a>' for k in ("WTI","HH","UST"))
     snippets=[
-        ("Public equity","ExxonMobil",f"${m['equity'][1]['value']:.2f} per share","Base DCF, 31 Dec 2024 reference","A_ExxonMobil_Equity.xlsx"),
+        ("Public equity","ExxonMobil",f"${m['equity'][1]['value']:.2f} per share","Base DCF, 4 Dec 2026 reference","A_ExxonMobil_Equity.xlsx"),
         ("Strategic M&A","ExxonMobil / Pioneer",f"{m['merger'][1]['recurring'][0]:+.1%} EPS","Year 1 recurring, modeled","B_Exxon_Pioneer_Merger.xlsx"),
         ("Project credit","Gemini Solar + Storage",f"{m['project'][1]['dscr']:.2f}× DSCR","Minimum base loan-life coverage","C_Gemini_Project_Finance.xlsx")
     ]
@@ -100,7 +100,7 @@ def build(output,db,offline):
     <section class="panel"><h2>Monthly WTI co-movement</h2><p>OLS of the month-over-month WTI percentage change. {int(result.nobs)} complete months, R² {result.rsquared:.3f}, HAC intervals with three lags. Estimates describe in-sample association.</p>
     <table><thead><tr><th>Explanatory variable</th><th>WTI change (pp)</th><th>95% confidence interval</th></tr></thead><tbody>{''.join(coeff)}</tbody></table></section>
     <section><h2>Underwriting cases</h2><div class="models">{models}</div></section>
-    <footer>Historical portfolio research. FY2024 equity base, FY2023 merger earnings base, and hypothetical Gemini operating and financing assumptions.
+    <footer>The market charts use the 2020–2024 archive. The equity case uses the December 2026 valuation snapshot. Merger and project models have their own source cutoffs.
     <a href="https://github.com/YeahItsMeHaha/energy-infrastructure-investment-underwriting-platform">Project source and reports</a>.</footer></main>
     <script>
     document.querySelectorAll('[data-start]').forEach(button=>button.addEventListener('click',()=>{{

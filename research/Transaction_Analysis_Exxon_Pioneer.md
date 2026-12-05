@@ -18,7 +18,7 @@ The model uses FY2023 stand-alone earnings with a hypothetical full-year close. 
 
 ## Multiples and financing
 
-Pioneer's announced EV equals **6.96x** retrospective FY2023 EBITDA proxy versus a **8.53x** median for Hess and Marathon Oil using the same fiscal denominator. The Endeavor transaction contributes headline value only because a comparable public denominator was unavailable. Platform size, basin mix, corporate scope and production mix limit the sample's use as a price benchmark.
+Pioneer's announced EV equals **5.12x** FY2022 EBITDA using the most recent publicly filed annual figures at announcement. The **3.79x** median covers Hess, Marathon Oil, Callon and PDC. The screen shows eight announcements. Endeavor and Encino lack a comparable public earnings denominator. Devon / Coterra contributes combined headline enterprise value. Platform size, basin mix and commodity cycles limit the comparison.
 
 The optional five-year sponsor buyout counterfactual generates **7.3% IRR** and **1.42x MOIC** with 3.0x initial debt, an 8% rate, excess cash sweep and 6.5x exit multiple. It illustrates capital structure and exit sensitivity for a separate acquisition structure. The historical transaction did not use this structure.
 

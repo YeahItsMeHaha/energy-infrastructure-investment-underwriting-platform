@@ -8,40 +8,14 @@ import numpy as np
 from openpyxl import load_workbook
 from scipy.optimize import brentq
 
-from .workbooks import ROOT, INPUTS, rows
+from .workbooks import ROOT, INPUTS
+from .equity_validation import equity_case, value_publication_cutoffs
+from .project_structure import STRUCTURE
 
 
 def npv(rate, cash_flows):
     periods = np.arange(1, len(cash_flows)+1)
     return float(np.sum(np.asarray(cash_flows)/(1+rate)**periods))
-
-
-def equity_case(case):
-    a = INPUTS["equity"]
-    x = {k:float(v) for k,v in rows("xom_actuals.csv")[-1].items()}
-    sales, ppe = x["sales"], x["ppe"]
-    nwc = x["ar"] + x["inventory"] + x["other_ca"] - x["ap"]
-    wc_share = (nwc-x["other_ca"])/sales
-    expenses, fcf = [], []
-    for growth, margin, reinvest in zip(a["growth"][case],a["margin"][case],a["capex"][case]):
-        sales *= 1+growth
-        ebit = sales*margin
-        capex = sales*reinvest
-        dep = ppe*a["da_rate"]
-        ppe += capex*x["cf_capex"]/(x["cf_capex"]-3299)-dep
-        previous_nwc,nwc=nwc,sales*wc_share+x["other_ca"]
-        nopat = ebit*(1-a["tax"])
-        fcf.append(nopat+dep-capex+previous_nwc-nwc)
-        expenses.append(ebit)
-    net_cash = x["cash"]-x["debt_st"]-x["debt_lt"]-x["nci_equity"]
-    equity = a["close"]*a["period_end_shares"]
-    debt = x["debt_st"]+x["debt_lt"]
-    rf = next(float(r["DGS10"])/100 for r in rows("market_daily.csv") if r["observation_date"]=="2024-12-31")
-    wacc = ((rf+a["beta"]*a["erp"])*equity+a["debt_cost"]*(1-a["tax"])*debt)/(equity+debt)
-    g = a["terminal_growth"]
-    terminal = nopat*(1+g)*0.80/(wacc-g)/(1+wacc)**len(fcf)
-    ev = npv(wacc,fcf)+terminal
-    return {"value":(ev+net_cash)/a["period_end_shares"],"wacc":wacc,"terminal_weight":terminal/ev,"ufcf":fcf}
 
 
 def merger_case(case, cash_mix=0):
@@ -129,6 +103,7 @@ def project_case(case):
 
 
 def verify_books(model_dir, case=1, cash_mix=0):
+    value_publication_cutoffs()
     files=["A_ExxonMobil_Equity","B_Exxon_Pioneer_Merger","C_Gemini_Project_Finance"]
     books=[load_workbook(model_dir/(name+".xlsx"),data_only=True,read_only=True) for name in files]
     eq,deal,pf=books
@@ -142,8 +117,18 @@ def verify_books(model_dir, case=1, cash_mix=0):
         eq_result=equity_case(case)
         deal_result=merger_case(case,cash_mix)
         pf_result=project_case(case)
-        comparisons = [(eq,"DCF","B22",eq_result["wacc"]),(eq,"DCF","B31",eq_result["value"]),
-                       (eq,"DCF","B32",eq_result["terminal_weight"]),(deal,"Accretion","B17",deal_result["eps"][0]),
+        structure=STRUCTURE
+        installed=INPUTS["project"]["capex"]
+        full_balance=0
+        for weight in structure["construction_weights"]:
+            draw=installed*weight
+            full_balance+=draw+(full_balance+draw/2)*structure["construction_rate"]/4
+        idc=pf_result["debt"]*(1-installed/full_balance)
+        gross_itc=installed*structure["eligible_cost_share"]*structure["itc_rate"]
+        comparisons = [(pf,"Construction","B26",idc),(pf,"Tax Equity","B50",gross_itc),(eq,"DCF","B22",eq_result["wacc"]),(eq,"DCF","B31",eq_result["value"]),
+                       (eq,"DCF","B32",eq_result["terminal_weight"]),
+                       (eq,"Statements","F6",eq_result["sales"]),(eq,"Statements","F19",eq_result["income"]),
+                       (eq,"DCF","B33",eq_result["stub_years"]),(eq,"Commodity","E8",equity_case(case,10,.5)["value"]),(deal,"Accretion","B17",deal_result["eps"][0]),
                        (deal,"Accretion","B18",deal_result["recurring"][0]),(deal,"Accretion","B21",deal_result["all_in"][0]),
                        (deal,"Accretion","B22",deal_result["breakeven"]),(pf,"Waterfall","B36",pf_result["equity"]),
                        (pf,"Sizing","B29",pf_result["debt"]),(pf,"Waterfall","B31",pf_result["llcr"]),
@@ -154,7 +139,7 @@ def verify_books(model_dir, case=1, cash_mix=0):
             actual=book[sheet][cell].value
             if not isinstance(actual,(float,int)) or not isclose(actual,expected,rel_tol=1e-8,abs_tol=1e-6):
                 raise ValueError(f"{sheet}!{cell} is {actual}, expected {expected}")
-        checks = [(eq,5,9,9),(deal,5,9,2),(pf,5,10,2)]
+        checks = [(eq,5,9,11),(eq,12,16,2),(deal,5,9,2),(pf,5,19,2)]
         for book,rmin,rmax,cmax in checks:
             for row in book["Checks"].iter_rows(min_row=rmin,max_row=rmax,min_col=2,max_col=cmax):
                 for c in row:
@@ -163,9 +148,11 @@ def verify_books(model_dir, case=1, cash_mix=0):
         return {
             "equity":[equity_case(i) for i in range(3)],"merger":[merger_case(i) for i in range(3)],
             "project":[project_case(i) for i in range(3)],
-            "peer_ev_value":eq["Comps"]["B12"].value,"peer_pe_value":eq["Comps"]["B13"].value,
-            "precedent_median":deal["Precedents"]["B11"].value,"precedent_pioneer":deal["Precedents"]["K5"].value,
-            "lbo_irr":deal["LBO"]["B34"].value,"lbo_multiple":deal["LBO"]["B35"].value
+            "peer_ev_value":eq["Comps"]["B14"].value,"peer_pe_value":eq["Comps"]["B15"].value,
+            "precedent_median":deal["Precedents"]["B15"].value,"precedent_pioneer":deal["Precedents"]["K5"].value,
+            "lbo_irr":deal["LBO"]["B34"].value,"lbo_multiple":deal["LBO"]["B35"].value,
+            "structure":{k:pf["Overview"][c].value for k,c in {"idc":"B17","tax_equity":"B18","sponsor_irr":"B19","tax_equity_irr":"B20"}.items()},
+            "flip_year":pf["Tax Equity"]["B53"].value
         }
     finally:
         for book in books:
@@ -182,4 +169,4 @@ if __name__=="__main__":
     result=verify_books(args.models,args.case-1,args.cash_mix)
     if args.result:
         args.result.write_text(json.dumps(result,indent=2)+"\n")
-    print("Passed Excel error scan, 16 independent output comparisons and financial reconciliations.")
+    print("Passed Excel error scan, independent output comparisons and financial reconciliations.")

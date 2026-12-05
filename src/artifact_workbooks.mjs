@@ -5,7 +5,7 @@ import { Workbook, SpreadsheetFile } from '@oai/artifact-tool';
 const [source, target] = process.argv.slice(2);
 const definitions = JSON.parse(await fs.readFile(source, 'utf8'));
 const formats = { num:'#,##0;(#,##0);"-"', total:'#,##0;(#,##0);"-"', int:'0',
-  price:'0.00;(0.00);"-"', pct:'0.0%;(0.0%);"-"', multiple:'0.00"x"', ratio:'0.0000' };
+  price:'0.00;(0.00);"-"', pct:'0.0%;(0.0%);"-"', multiple:'0.00"x"', ratio:'0.0000', date:'yyyy-mm-dd' };
 
 await fs.mkdir(target, { recursive: true });
 for (const [name, sheets] of Object.entries(definitions)) {

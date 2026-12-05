@@ -9,6 +9,7 @@ from src.export import write_xlsxwriter
 from src.project import project_book
 from src.transaction import deal_book
 from src.validation import equity_case, merger_case, project_case, verify_books
+from src.equity_validation import value_publication_cutoffs
 from src.workbooks import ROOT, eq_book
 
 
@@ -18,6 +19,11 @@ def test_released_workbooks_and_crosscheck():
     assert metrics["merger"][1]["recurring"][0] < 0 < metrics["merger"][1]["recurring"][2]
     assert metrics["project"][0]["dscr"] < 1 < metrics["project"][1]["dscr"]
     assert metrics["project"][1]["binding"] == "LLCR"
+    assert metrics["peer_ev_value"] == pytest.approx(117.49044475)
+    assert metrics["peer_pe_value"] == pytest.approx(140.345898)
+    assert metrics["structure"]["idc"] == pytest.approx(36.95943416)
+    assert metrics["structure"]["sponsor_irr"] < metrics["project"][1]["irr"]
+    assert metrics["flip_year"] == 7
 
 
 def test_source_and_formula_provenance():
@@ -37,6 +43,8 @@ def test_source_and_formula_provenance():
 
 
 def test_economic_behaviors():
+    value_publication_cutoffs()
+    assert equity_case(1, oil_shock=10)["value"] > equity_case(1)["value"]
     assert equity_case(1)["wacc"] > .05
     assert merger_case(0)["recurring"][0] < merger_case(2)["recurring"][0]
     assert merger_case(1,.40)["new_shares"] < merger_case(1)["new_shares"]
